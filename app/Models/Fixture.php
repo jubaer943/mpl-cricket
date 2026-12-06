@@ -12,6 +12,9 @@ class Fixture extends Model
 
     protected $casts = [
         'match_number' => 'integer',
+        'total_overs' => 'integer',
+        'current_innings' => 'integer',
+        'target_runs' => 'integer',
     ];
 
     /**
@@ -65,8 +68,16 @@ class Fixture extends Model
     /**
      * এই ম্যাচের প্লেয়ারদের ইন্ডিভিজুয়াল স্কোরকার্ড/পারফরম্যান্স
      */
-    // public function playerStats(): HasMany
-    // {
-    //     return $this->hasMany(MatchPlayerStat::class);
-    // }
+    public function playerStats(): HasMany
+    {
+        return $this->hasMany(MatchPlayerStat::class);
+    }
+
+    /**
+     * এই ম্যাচের সব বল-বাই-বল রেকর্ড
+     */
+    public function balls(): HasMany
+    {
+        return $this->hasMany(BallByBall::class);
+    }
 }

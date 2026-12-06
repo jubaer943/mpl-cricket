@@ -10,9 +10,13 @@ class BallByBall extends Model
     protected $guarded = [];
 
     protected $casts = [
+        'innings_number' => 'integer',
+        'over_number' => 'integer',
+        'ball_number' => 'integer',
         'is_wicket' => 'boolean',
         'batsman_runs' => 'integer',
         'extra_runs' => 'integer',
+        'total_runs' => 'integer',
     ];
 
     public function fixture(): BelongsTo
@@ -34,5 +38,10 @@ class BallByBall extends Model
     public function dismissedPlayer(): BelongsTo
     {
         return $this->belongsTo(Player::class, 'dismissed_player_id');
+    }
+
+    public function assistedBy(): BelongsTo
+    {
+        return $this->belongsTo(Player::class, 'assisted_by_player_id');
     }
 }

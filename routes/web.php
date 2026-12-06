@@ -1,10 +1,11 @@
 <?php
 
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\MatchCenterController;
 use App\Http\Controllers\PlayerController;
+use App\Http\Controllers\PublicAuctionController;
 use App\Http\Controllers\TeamController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\PublicAuctionController;
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
@@ -31,9 +32,9 @@ Route::get('register/player', [PlayerController::class, 'registerPlayer'])->name
 
 
 
-Route::get('/live-draft', [PublicAuctionController::class, 'index']);
-Route::get('/api/live-draft-data', [PublicAuctionController::class, 'getLiveAuctionData']);
+Route::get('/live-draft', [PublicAuctionController::class, 'index'])->name('auction.live');
+Route::get('/api/live-draft-data', [PublicAuctionController::class, 'getLiveAuctionData'])->name('auction.live.data');
 
-Route::get('fixture', function () {
-    return view('fixture');
-})->name('tournament.fixture');
+Route::get('fixture', [MatchCenterController::class, 'fixtures'])->name('tournament.fixture');
+Route::get('/matches/{fixture}', [MatchCenterController::class, 'show'])->name('matches.show');
+Route::get('/api/matches/{fixture}/live', [MatchCenterController::class, 'liveData'])->name('matches.live.data');

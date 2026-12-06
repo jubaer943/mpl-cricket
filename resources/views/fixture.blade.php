@@ -1,183 +1,155 @@
 <x-layouts.master>
     <div id="page-tournament" class="page bg-creamdark min-h-screen py-10">
         <div class="max-w-5xl mx-auto px-4 sm:px-6">
-            <button onclick="go('home')" class="text-sm text-pitch font-semibold hover:underline mb-4">← হোমে
-                ফিরুন</button>
+            <a href="{{ route('home') }}" class="inline-block text-sm text-pitch font-semibold hover:underline mb-4">
+                ← হোমে ফিরুন
+            </a>
 
-            <!-- হেডার -->
-            <div id="tournamentHeader" class="mb-8">
-                <span
-                    class="inline-block text-xs font-semibold text-maroon bg-maroon/10 px-2.5 py-0.5 rounded-full mb-3">চলমান</span>
-                <h2 class="font-display font-800 text-3xl sm:text-4xl">মজমপুর প্রিমিয়ার ক্রিকেট লীগ-২০২৬</h2>
-                <p class="text-ink/60 mt-2">৬টি দল অংশগ্রহণ করেছে · মোট ১৫টি ম্যাচ</p>
-                <p class="text-ink/60">চ্যাম্পিয়ন: <span class="font-semibold text-maroon">নির্ধারিত হয়নি</span></p>
-            </div>
+            @if ($tournaments->count() > 1)
+                <div class="flex flex-wrap gap-2 mb-6">
+                    @foreach ($tournaments as $item)
+                        <a href="{{ route('tournament.fixture', ['tournament' => $item->id]) }}"
+                            class="px-4 py-1.5 rounded-full text-xs font-semibold border transition {{ $selectedTournament && $selectedTournament->id === $item->id ? 'bg-pitchdark text-gold border-gold' : 'bg-cream text-ink border-ink/15 hover:border-gold' }}">
+                            {{ $item->name }}
+                        </a>
+                    @endforeach
+                </div>
+            @endif
 
-            <div id="tournamentFixturesWrap">
-                <!-- লীগ পর্ব -->
-                <div class="mb-8">
-                    <h3 class="font-display font-600 text-lg text-pitch mb-3">লীগ পর্ব</h3>
-                    <div class="bg-cream rounded-2xl divide-y divide-ink/10 border border-ink/10 overflow-hidden">
-
-                        <!-- ১ম সপ্তাহ -->
-                        <div class="bg-ink/5 px-5 py-2 text-xs font-bold text-ink/70 uppercase">১ম সপ্তাহ — ০২ অক্টোবর,
-                            শুক্রবার</div>
-                        <div class="flex flex-wrap items-center gap-2 justify-between px-5 py-3 text-sm cursor-pointer hover:bg-goldlight/20"
-                            onclick="go('scorecard','m1')">
-                            <span class="text-ink/50 w-32">সকাল ১ম ম্যাচ</span>
-                            <span class="font-medium">নুরবাগ-৫৩ বনাম মনজুরুল হক চৌধুরী রতন একাদশ</span>
-                            <span class="text-ink/50">উপজেলা স্টেডিয়াম</span>
-                        </div>
-                        <div class="flex flex-wrap items-center gap-2 justify-between px-5 py-3 text-sm cursor-pointer hover:bg-goldlight/20"
-                            onclick="go('scorecard','m2')">
-                            <span class="text-ink/50 w-32">সকাল ২য় ম্যাচ</span>
-                            <span class="font-medium">বিডিএম রাইডার্স বনাম মজমপুর হান্টার্স</span>
-                            <span class="text-ink/50">উপজেলা স্টেডিয়াম</span>
-                        </div>
-                        <div class="flex flex-wrap items-center gap-2 justify-between px-5 py-3 text-sm cursor-pointer hover:bg-goldlight/20"
-                            onclick="go('scorecard','m3')">
-                            <span class="text-ink/50 w-32">বিকাল ম্যাচ</span>
-                            <span class="font-medium">সকাল সন্ধ্যা এক্সপ্রেস বনাম জয়নাল স্মৃতি একাদশ</span>
-                            <span class="text-ink/50">উপজেলা স্টেডিয়াম</span>
-                        </div>
-
-                        <!-- ২য় সপ্তাহ -->
-                        <div class="bg-ink/5 px-5 py-2 text-xs font-bold text-ink/70 uppercase">২য় সপ্তাহ — ০৯ অক্টোবর,
-                            শুক্রবার</div>
-                        <div class="flex flex-wrap items-center gap-2 justify-between px-5 py-3 text-sm cursor-pointer hover:bg-goldlight/20"
-                            onclick="go('scorecard','m4')">
-                            <span class="text-ink/50 w-32">সকাল ১ম ম্যাচ</span>
-                            <span class="font-medium">নুরবাগ-৫৩ বনাম মজমপুর হান্টার্স</span>
-                            <span class="text-ink/50">উপজেলা স্টেডিয়াম</span>
-                        </div>
-                        <div class="flex flex-wrap items-center gap-2 justify-between px-5 py-3 text-sm cursor-pointer hover:bg-goldlight/20"
-                            onclick="go('scorecard','m5')">
-                            <span class="text-ink/50 w-32">সকাল ২য় ম্যাচ</span>
-                            <span class="font-medium">মনজুরুল হক চৌধুরী রতন একাদশ বনাম জয়নাল স্মৃতি একাদশ</span>
-                            <span class="text-ink/50">উপজেলা স্টেডিয়াম</span>
-                        </div>
-                        <div class="flex flex-wrap items-center gap-2 justify-between px-5 py-3 text-sm cursor-pointer hover:bg-goldlight/20"
-                            onclick="go('scorecard','m6')">
-                            <span class="text-ink/50 w-32">বিকাল ম্যাচ</span>
-                            <span class="font-medium">বিডিএম রাইডার্স বনাম সকাল সন্ধ্যা এক্সপ্রেস</span>
-                            <span class="text-ink/50">উপজেলা স্টেডিয়াম</span>
-                        </div>
-
-                        <!-- ৩য় সপ্তাহ -->
-                        <div class="bg-ink/5 px-5 py-2 text-xs font-bold text-ink/70 uppercase">৩য় সপ্তাহ — ১৬ অক্টোবর,
-                            শুক্রবার</div>
-                        <div class="flex flex-wrap items-center gap-2 justify-between px-5 py-3 text-sm cursor-pointer hover:bg-goldlight/20"
-                            onclick="go('scorecard','m7')">
-                            <span class="text-ink/50 w-32">সকাল ১ম ম্যাচ</span>
-                            <span class="font-medium">নুরবাগ-৫৩ বনাম জয়নাল স্মৃতি একাদশ</span>
-                            <span class="text-ink/50">উপজেলা স্টেডিয়াম</span>
-                        </div>
-                        <div class="flex flex-wrap items-center gap-2 justify-between px-5 py-3 text-sm cursor-pointer hover:bg-goldlight/20"
-                            onclick="go('scorecard','m8')">
-                            <span class="text-ink/50 w-32">সকাল ২য় ম্যাচ</span>
-                            <span class="font-medium">মজমপুর হান্টার্স বনাম সকাল সন্ধ্যা এক্সপ্রেস</span>
-                            <span class="text-ink/50">উপজেলা স্টেডিয়াম</span>
-                        </div>
-                        <div class="flex flex-wrap items-center gap-2 justify-between px-5 py-3 text-sm cursor-pointer hover:bg-goldlight/20"
-                            onclick="go('scorecard','m9')">
-                            <span class="text-ink/50 w-32">বিকাল ম্যাচ</span>
-                            <span class="font-medium">মনজুরুল হক চৌধুরী রতন একাদশ বনাম বিডিএম রাইডার্স</span>
-                            <span class="text-ink/50">উপজেলা স্টেডিয়াম</span>
-                        </div>
-
-                        <!-- ৪থ সপ্তাহ -->
-                        <div class="bg-ink/5 px-5 py-2 text-xs font-bold text-ink/70 uppercase">৪র্থ সপ্তাহ — ২৩
-                            অক্টোবর,
-                            শুক্রবার</div>
-                        <div class="flex flex-wrap items-center gap-2 justify-between px-5 py-3 text-sm cursor-pointer hover:bg-goldlight/20"
-                            onclick="go('scorecard','m10')">
-                            <span class="text-ink/50 w-32">সকাল ১ম ম্যাচ</span>
-                            <span class="font-medium">নুরবাগ-৫৩ বনাম সকাল সন্ধ্যা এক্সপ্রেস</span>
-                            <span class="text-ink/50">উপজেলা স্টেডিয়াম</span>
-                        </div>
-                        <div class="flex flex-wrap items-center gap-2 justify-between px-5 py-3 text-sm cursor-pointer hover:bg-goldlight/20"
-                            onclick="go('scorecard','m11')">
-                            <span class="text-ink/50 w-32">সকাল ২য় ম্যাচ</span>
-                            <span class="font-medium">জয়নাল স্মৃতি একাদশ বনাম বিডিএম রাইডার্স</span>
-                            <span class="text-ink/50">উপজেলা স্টেডিয়াম</span>
-                        </div>
-                        <div class="flex flex-wrap items-center gap-2 justify-between px-5 py-3 text-sm cursor-pointer hover:bg-goldlight/20"
-                            onclick="go('scorecard','m12')">
-                            <span class="text-ink/50 w-32">বিকাল ম্যাচ</span>
-                            <span class="font-medium">মজমপুর হান্টার্স বনাম মনজুরুল হক চৌধুরী রতন একাদশ</span>
-                            <span class="text-ink/50">উপজেলা স্টেডিয়াম</span>
-                        </div>
-
-                        <!-- ৫মে সপ্তাহ -->
-                        <div class="bg-ink/5 px-5 py-2 text-xs font-bold text-ink/70 uppercase">৫ম সপ্তাহ — ৩০ অক্টোবর,
-                            শুক্রবার</div>
-                        <div class="flex flex-wrap items-center gap-2 justify-between px-5 py-3 text-sm cursor-pointer hover:bg-goldlight/20"
-                            onclick="go('scorecard','m13')">
-                            <span class="text-ink/50 w-32">সকাল ১ম ম্যাচ</span>
-                            <span class="font-medium">নুরবাগ-৫৩ বনাম বিডিএম রাইডার্স</span>
-                            <span class="text-ink/50">উপজেলা স্টেডিয়াম</span>
-                        </div>
-                        <div class="flex flex-wrap items-center gap-2 justify-between px-5 py-3 text-sm cursor-pointer hover:bg-goldlight/20"
-                            onclick="go('scorecard','m14')">
-                            <span class="text-ink/50 w-32">সকাল ২য় ম্যাচ</span>
-                            <span class="font-medium">সকাল সন্ধ্যা এক্সপ্রেস বনাম মনজুরুল হক চৌধুরী রতন একাদশ</span>
-                            <span class="text-ink/50">উপজেলা স্টেডিয়াম</span>
-                        </div>
-                        <div class="flex flex-wrap items-center gap-2 justify-between px-5 py-3 text-sm cursor-pointer hover:bg-goldlight/20"
-                            onclick="go('scorecard','m15')">
-                            <span class="text-ink/50 w-32">বিকাল ম্যাচ</span>
-                            <span class="font-medium">জয়নাল স্মৃতি একাদশ বনাম মজমপুর হান্টার্স</span>
-                            <span class="text-ink/50">উপজেলা স্টেডিয়াম</span>
-                        </div>
-
-                    </div>
+            @if ($selectedTournament)
+                <!-- হেডার -->
+                <div id="tournamentHeader" class="mb-8">
+                    <span class="inline-block text-xs font-semibold text-maroon bg-maroon/10 px-2.5 py-0.5 rounded-full mb-3 capitalize">
+                        {{ $selectedTournament->status }}
+                    </span>
+                    <h2 class="font-display font-800 text-3xl sm:text-4xl">{{ $selectedTournament->name }}</h2>
+                    <p class="text-ink/60 mt-2">
+                        {{ $selectedTournament->teams_count }}টি দল · মোট {{ $selectedTournament->total_matches }}টি ম্যাচ · সম্পন্ন {{ $selectedTournament->completed_matches }}টি
+                    </p>
+                    <p class="text-ink/60">
+                        চ্যাম্পিয়ন:
+                        <span class="font-semibold text-maroon">{{ $selectedTournament->champion?->name ?? 'নির্ধারিত হয়নি' }}</span>
+                        @if ($selectedTournament->runnerUp)
+                            · রানার-আপ: <span class="font-semibold text-ink">{{ $selectedTournament->runnerUp->name }}</span>
+                        @endif
+                    </p>
                 </div>
 
-                <!-- সেমিফাইনাল -->
-                <div class="mb-8">
-                    <h3 class="font-display font-600 text-lg text-pitch mb-3">সেমিফাইনাল — ০৬ নভেম্বর, শুক্রবার</h3>
-                    <div class="bg-cream rounded-2xl divide-y divide-ink/10 border border-ink/10 overflow-hidden">
-                        <div class="flex flex-wrap items-center gap-2 justify-between px-5 py-3 text-sm">
-                            <span class="text-ink/50 w-32">সেমিফাইনাল-১</span>
-                            <span class="font-medium">লিগে ১ম স্থান বনাম লিগে ২য় স্থান</span>
-                            <span class="text-ink/50">উপজেলা স্টেডিয়াম</span>
+                @php
+                    $stages = [
+                        'group' => ['title' => 'লীগ পর্ব (Group Stage)', 'highlight' => false],
+                        'quarter_final' => ['title' => 'কোয়ার্টার ফাইনাল', 'highlight' => false],
+                        'semi_final' => ['title' => 'সেমিফাইনাল (Semi-Finals)', 'highlight' => false],
+                        'final' => ['title' => 'ফাইনাল (Final)', 'highlight' => true],
+                    ];
+                    $hasAnyFixtures = $groupedFixtures->flatten()->isNotEmpty();
+                @endphp
+
+                <div id="tournamentFixturesWrap">
+                    @if ($hasAnyFixtures)
+                        @foreach ($stages as $stageKey => $stageMeta)
+                            @php $stageFixtures = $groupedFixtures->get($stageKey, collect()); @endphp
+                            @if ($stageFixtures->isNotEmpty())
+                                <div class="mb-8">
+                                    <h3 class="font-display font-700 text-lg {{ $stageMeta['highlight'] ? 'text-maroon' : 'text-pitch' }} mb-3">
+                                        {{ $stageMeta['title'] }}
+                                    </h3>
+
+                                    <div class="{{ $stageMeta['highlight'] ? 'space-y-3' : 'bg-cream rounded-2xl divide-y divide-ink/10 border border-ink/10 overflow-hidden shadow-sm' }}">
+                                        @foreach ($stageFixtures as $fixture)
+                                            @if ($stageMeta['highlight'])
+                                                <a href="{{ route('matches.show', $fixture) }}"
+                                                    class="block bg-pitchdark rounded-2xl px-5 py-4 text-cream border border-gold/40 hover:border-gold transition shadow-md">
+                                                    <div class="flex flex-wrap items-center justify-between gap-3">
+                                                        <span class="text-cream/70 text-xs font-semibold">
+                                                            🏆 ফাইনাল{{ $fixture->match_number ? ' · ম্যাচ #' . $fixture->match_number : '' }}
+                                                        </span>
+                                                        <span class="font-display font-700 text-gold text-base sm:text-lg">
+                                                            {{ $fixture->teamOne->name ?? 'TBD' }}
+                                                            @if ($fixture->team_one_score)
+                                                                ({{ $fixture->team_one_score }})
+                                                            @endif
+                                                            <span class="text-cream/60 mx-2">বনাম</span>
+                                                            {{ $fixture->teamTwo->name ?? 'TBD' }}
+                                                            @if ($fixture->team_two_score)
+                                                                ({{ $fixture->team_two_score }})
+                                                            @endif
+                                                        </span>
+                                                        <span class="text-xs font-semibold text-goldlight">
+                                                            @if ($fixture->status === 'live')
+                                                                🔴 LIVE · স্কোরকার্ড →
+                                                            @elseif ($fixture->status === 'completed')
+                                                                {{ $fixture->result_description ?: ($fixture->winner?->name . ' চ্যাম্পিয়ন') }} →
+                                                            @else
+                                                                আসন্ন · বিস্তারিত →
+                                                            @endif
+                                                        </span>
+                                                    </div>
+                                                </a>
+                                            @else
+                                                <a href="{{ route('matches.show', $fixture) }}"
+                                                    class="flex flex-wrap items-center gap-3 justify-between px-5 py-3.5 text-sm hover:bg-goldlight/20 transition">
+                                                    <div class="flex items-center gap-2 min-w-[115px]">
+                                                        <span class="text-ink/50 text-xs font-semibold">
+                                                            ম্যাচ #{{ $fixture->match_number ?? $fixture->id }}
+                                                        </span>
+                                                        @if ($fixture->status === 'live')
+                                                            <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-red-600 text-white text-[11px] font-bold">
+                                                                <span class="w-1.5 h-1.5 rounded-full bg-white pulse-dot"></span> LIVE
+                                                            </span>
+                                                        @elseif ($fixture->status === 'completed')
+                                                            <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-semibold">সমাপ্ত</span>
+                                                        @else
+                                                            <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[11px] font-semibold">আসন্ন</span>
+                                                        @endif
+                                                    </div>
+
+                                                    <div class="font-semibold text-ink flex-1 min-w-[220px]">
+                                                        {{ $fixture->teamOne->name ?? 'TBD' }}
+                                                        @if ($fixture->team_one_score)
+                                                            <span class="text-pitch">({{ $fixture->team_one_score }})</span>
+                                                        @endif
+                                                        <span class="text-ink/40 mx-1.5">বনাম</span>
+                                                        {{ $fixture->teamTwo->name ?? 'TBD' }}
+                                                        @if ($fixture->team_two_score)
+                                                            <span class="text-pitch">({{ $fixture->team_two_score }})</span>
+                                                        @endif
+                                                    </div>
+
+                                                    <div class="text-xs text-right">
+                                                        @if ($fixture->status === 'completed')
+                                                            <span class="text-emerald-700 font-semibold">
+                                                                {{ $fixture->result_description ?: ($fixture->winner?->name ? $fixture->winner->name . ' জয়ী' : 'সমাপ্ত') }}
+                                                            </span>
+                                                        @elseif ($fixture->status === 'live')
+                                                            <span class="text-red-600 font-bold">লাইভ দেখুন →</span>
+                                                        @else
+                                                            <span class="text-ink/50">{{ $fixture->total_overs ?? 20 }} ওভার →</span>
+                                                        @endif
+                                                    </div>
+                                                </a>
+                                            @endif
+                                        @endforeach
+                                    </div>
+                                </div>
+                            @endif
+                        @endforeach
+                    @else
+                        <div class="bg-cream rounded-2xl p-8 border border-ink/10 text-center text-ink/60 mb-8">
+                            এই টুর্নামেন্টে এখনো কোনো ফিক্সচার তৈরি করা হয়নি।
                         </div>
-                        <div class="flex flex-wrap items-center gap-2 justify-between px-5 py-3 text-sm">
-                            <span class="text-ink/50 w-32">সেমিফাইনাল-২</span>
-                            <span class="font-medium">লিগে ৩য় স্থান বনাম লিগে ৪র্থ স্থান</span>
-                            <span class="text-ink/50">উপজেলা স্টেডিয়াম</span>
-                        </div>
-                    </div>
+                    @endif
                 </div>
 
-                <!-- এলিমিনেটর -->
-                <div class="mb-8">
-                    <h3 class="font-display font-600 text-lg text-pitch mb-3">এলিমিনেটর</h3>
-                    <div class="bg-cream rounded-2xl divide-y divide-ink/10 border border-ink/10 overflow-hidden">
-                        <div class="flex flex-wrap items-center gap-2 justify-between px-5 py-3 text-sm">
-                            <span class="text-ink/50 w-32">এলিমিনেটর</span>
-                            <span class="font-medium">সেমিফাইনাল-১ এর পরাজিত দল বনাম সেমিফাইনাল-২ এর বিজয়ী দল</span>
-                            <span class="text-ink/50">উপজেলা স্টেডিয়াম</span>
-                        </div>
-                    </div>
+                <!-- Embedded Live Points Table -->
+                <div class="-mx-4 sm:-mx-6">
+                    <x-partials.point-table :standings="$standings" :tournament="$selectedTournament" :showDivider="false" />
                 </div>
-
-                <!-- ফাইনাল -->
-                <div class="mb-8">
-                    <h3 class="font-display font-600 text-lg text-maroon mb-3">ফাইনাল — ১৩ নভেম্বর, শুক্রবার</h3>
-                    <div>
-                        <div
-                            class="bg-pitchdark rounded-2xl px-5 py-4 text-cream flex flex-wrap items-center gap-2 justify-between text-sm border border-gold/30">
-                            <span class="text-cream/60 w-32">ফাইনাল</span>
-                            <span class="font-display font-600 text-gold">সেমিফাইনাল-১ এর বিজয়ী দল বনাম এলিমিনেটরের
-                                বিজয়ী
-                                দল</span>
-                            <span class="text-cream/60">উপজেলা স্টেডিয়াম</span>
-                        </div>
-                    </div>
+            @else
+                <div class="bg-cream rounded-2xl p-10 border border-ink/10 text-center text-ink/60">
+                    এখনো কোনো টুর্নামেন্ট তৈরি করা হয়নি।
                 </div>
-
-            </div>
+            @endif
         </div>
     </div>
 </x-layouts.master>

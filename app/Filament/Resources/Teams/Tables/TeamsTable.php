@@ -24,7 +24,9 @@ class TeamsTable
     {
         return $table
             ->modifyQueryUsing(
-                fn($query) => $query->withCount('players')
+                fn($query) => $query
+                    ->withCount(['players', 'soldPlayers'])
+                    ->withSum('soldPlayers', 'sold_price')
             )
             /*
             |--------------------------------------------------------------------------
@@ -47,7 +49,29 @@ class TeamsTable
                 TextColumn::make('players_count')
                     ->label('Players')
                     ->badge()
+                    ->formatStateUsing(fn($state, $record) => "{$record->soldPlayersCount()} / {$record->maxPlayers()}")
                     ->sortable(),
+
+                TextColumn::make('budget')
+                    ->label('Budget')
+                    ->formatStateUsing(fn($state) => (float) $state > 0 ? '৳' . number_format((float) $state, 0) : 'Unlimited')
+                    ->sortable(),
+
+                TextColumn::make('spent_budget')
+                    ->label('Spent')
+                    ->state(fn($record) => $record->spentBudget())
+                    ->money('BDT'),
+
+                TextColumn::make('remaining_budget')
+                    ->label('Remaining')
+                    ->state(fn($record) => $record->hasBudgetLimit() ? '৳' . number_format($record->remainingBudget(), 0) : 'Unlimited')
+                    ->badge()
+                    ->color(fn($record) => match (true) {
+                        ! $record->hasBudgetLimit() => 'gray',
+                        $record->remainingBudget() <= 0 => 'danger',
+                        $record->remainingBudget() < ((float) $record->budget * 0.25) => 'warning',
+                        default => 'success',
+                    }),
 
                 TextColumn::make('owner_name')
                     ->label('Owner')

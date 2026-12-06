@@ -62,7 +62,7 @@ class FixturesTable
                         default => 'primary',
                     }),
 
-                TextColumn::make('winnerTeam.name')
+                TextColumn::make('winner.name')
                     ->label('Winner')
                     ->placeholder('N/A')
                     ->toggleable(isToggledHiddenByDefault: true),

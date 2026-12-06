@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Fixtures\Schemas;
 
+use App\Models\Player;
 use App\Models\Team;
 use App\Models\Tournament;
 use Filament\Schemas\Components\Section;
@@ -28,6 +29,14 @@ class FixtureForm
                             ->label('Match Number')
                             ->placeholder('e.g. 1, 2')
                             ->numeric()
+                            ->required(),
+
+                        TextInput::make('total_overs')
+                            ->label('Total Overs')
+                            ->numeric()
+                            ->minValue(1)
+                            ->maxValue(50)
+                            ->default(20)
                             ->required(),
 
                         Select::make('team_one_id')
@@ -104,6 +113,22 @@ class FixtureForm
                         TextInput::make('result_description')
                             ->label('Result Description')
                             ->placeholder('e.g. Team A won by 5 runs'),
+
+                        Select::make('man_of_the_match_id')
+                            ->label('Man of the Match')
+                            ->options(function (callable $get) {
+                                $t1 = $get('team_one_id');
+                                $t2 = $get('team_two_id');
+                                if (! $t1 || ! $t2) {
+                                    return [];
+                                }
+
+                                return Player::whereIn('team_id', [$t1, $t2])
+                                    ->orderBy('name')
+                                    ->pluck('name', 'id');
+                            })
+                            ->searchable()
+                            ->nullable(),
                     ])->columns(2)->collapsible(),
             ]);
     }

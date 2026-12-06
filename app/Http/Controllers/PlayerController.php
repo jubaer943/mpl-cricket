@@ -3,9 +3,11 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use App\Models\Player;
+use App\Models\Category;
 use App\Models\MatchPlayerStat;
+use App\Models\Player;
 use App\Models\Team;
+use App\Models\Tournament;
 use App\Services\PlayerPerformanceService;
 use Illuminate\Support\Facades\DB;
 
@@ -75,18 +77,36 @@ class PlayerController extends Controller
     }
 
 
-    public function topPerformer(PlayerPerformanceService $service)
+    public function topPerformer(Request $request, PlayerPerformanceService $service)
     {
-        $playerData = $service->getDashboardData(null);
+        $tournaments = Tournament::query()
+            ->select('id', 'name', 'is_active')
+            ->latest()
+            ->get();
 
-        return view('top-performers', $playerData);
+        $selectedTournamentId = $request->filled('tournament')
+            ? (int) $request->query('tournament')
+            : null;
+
+        $playerData = $service->getDashboardData(null, $selectedTournamentId);
+
+        return view('top-performers', array_merge($playerData, [
+            'tournaments' => $tournaments,
+            'selectedTournamentId' => $selectedTournamentId,
+        ]));
     }
 
     public function registerPlayer()
     {
-        $players = Player::with('category')
+        $players = Player::approved()
+            ->with(['category', 'team'])
+            ->latest()
             ->get();
 
-        return view('register-player', compact('players'));
+        $categories = Category::query()
+            ->orderBy('name')
+            ->get();
+
+        return view('register-player', compact('players', 'categories'));
     }
 }

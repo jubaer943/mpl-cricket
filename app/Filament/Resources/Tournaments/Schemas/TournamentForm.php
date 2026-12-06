@@ -44,17 +44,19 @@ class TournamentForm
                             ->default(0)
                             ->required(),
 
-                        // Select::make('champion_team_id')
-                        //     ->label('Champion Team')
-                        //     ->relationship('championTeam', 'name')
-                        //     ->searchable()
-                        //     ->nullable(),
+                        Select::make('champion_team_id')
+                            ->label('Champion Team')
+                            ->relationship('champion', 'name')
+                            ->searchable()
+                            ->preload()
+                            ->nullable(),
 
-                        // Select::make('runner_up_team_id')
-                        //     ->label('Runner Up Team')
-                        //     ->relationship('runnerUpTeam', 'name')
-                        //     ->searchable()
-                        //     ->nullable(),
+                        Select::make('runner_up_team_id')
+                            ->label('Runner Up Team')
+                            ->relationship('runnerUp', 'name')
+                            ->searchable()
+                            ->preload()
+                            ->nullable(),
 
                         Toggle::make('is_active')
                             ->label('Is Active')

@@ -5,9 +5,9 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6">
 
             <!-- Back -->
-            <button onclick="go('home')" class="text-sm text-pitch font-semibold hover:underline mb-4">
+            <a href="{{ route('home') }}" class="inline-block text-sm text-pitch font-semibold hover:underline mb-4">
                 ← হোমে ফিরুন
-            </button>
+            </a>
 
 
             <!-- Page Header -->
@@ -27,13 +27,27 @@
             <!-- Filters -->
             <div class="flex flex-wrap gap-3 mb-6">
 
+                @if (isset($tournaments) && $tournaments->count() > 0)
+                    <form method="GET" action="{{ route('player.performance') }}" class="flex items-center">
+                        <select name="tournament" onchange="this.form.submit()"
+                            class="rounded-xl border border-ink/15 px-4 py-2.5 bg-white focus:border-gold outline-none text-sm font-medium">
+                            <option value="">সব টুর্নামেন্ট</option>
+                            @foreach ($tournaments as $tournament)
+                                <option value="{{ $tournament->id }}" {{ (int) ($selectedTournamentId ?? 0) === (int) $tournament->id ? 'selected' : '' }}>
+                                    {{ $tournament->name }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </form>
+                @endif
+
                 <!-- Search -->
-                <input id="playerSearch" type="text" placeholder="নাম দিয়ে খুঁজুন..." oninput="renderPlayers()"
+                <input id="playerSearch" type="text" placeholder="নাম দিয়ে খুঁজুন..."
                     class="flex-1 min-w-[200px] rounded-xl border border-ink/15 px-4 py-2.5 bg-white focus:border-gold outline-none text-sm">
 
 
                 <!-- Team -->
-                <select id="playerTeamFilter" onchange="renderPlayers()"
+                <select id="playerTeamFilter"
                     class="rounded-xl border border-ink/15 px-4 py-2.5 bg-white focus:border-gold outline-none text-sm">
 
                     <option value="">
@@ -44,26 +58,26 @@
 
 
                 <!-- Role -->
-                <select id="playerRoleFilter" onchange="renderPlayers()"
+                <select id="playerRoleFilter"
                     class="rounded-xl border border-ink/15 px-4 py-2.5 bg-white focus:border-gold outline-none text-sm">
 
                     <option value="">
                         All Roles
                     </option>
 
-                    <option value="Wicketkeeper Batsman">
+                    <option value="wicket_keeper">
                         Wicketkeeper Batsman
                     </option>
 
-                    <option value="Batsman">
+                    <option value="batsman">
                         Batsman
                     </option>
 
-                    <option value="Bowler">
+                    <option value="bowler">
                         Bowler
                     </option>
 
-                    <option value="All-rounder">
+                    <option value="all_rounder">
                         All-rounder
                     </option>
 

@@ -23,11 +23,18 @@
             <h3 class="font-display font-700 text-lg">{{ $team->name }}</h3>
 
             {{-- Details --}}
-            <p class="text-cream/60 text-sm mt-1">Owner: {{ $team->owner_name ?? 'N/A' }}</p>
+            <p class="text-cream/60 text-sm mt-1">মালিক: {{ $team->owner_name ?? 'N/A' }}</p>
             <p class="text-cream/60 text-sm">
-                খেলোয়াড়: {{ $team->players_count ?? $team->players->count() }} জন · এলাকা: {{ $team->district }}, {{
+                স্কোয়াড: {{ $team->soldPlayersCount() }} / {{ $team->maxPlayers() }} জন · এলাকা: {{ $team->district }}, {{
                 $team->village}}
             </p>
+
+            @if ($team->hasBudgetLimit())
+                <div class="mt-3 pt-3 border-t border-gold/15 flex items-center justify-between text-xs">
+                    <span class="text-cream/60">বাজেট: ৳{{ number_format($team->budget, 0) }}</span>
+                    <span class="font-semibold text-gold">বাকি: ৳{{ number_format($team->remainingBudget(), 0) }}</span>
+                </div>
+            @endif
 
             {{-- Action Link --}}
             <p class="text-gold text-xs font-semibold mt-3">বিস্তারিত দেখুন →</p>

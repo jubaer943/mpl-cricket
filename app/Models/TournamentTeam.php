@@ -13,7 +13,17 @@ class TournamentTeam extends Pivot
     protected $guarded = [];
 
     protected $casts = [
+        'matches_played' => 'integer',
+        'won' => 'integer',
+        'lost' => 'integer',
+        'tied' => 'integer',
+        'no_result' => 'integer',
         'points' => 'integer',
+        'run_rate' => 'float',
+        'runs_for' => 'integer',
+        'balls_faced' => 'integer',
+        'runs_against' => 'integer',
+        'balls_bowled' => 'integer',
     ];
 
     /**

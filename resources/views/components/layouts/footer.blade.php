@@ -13,13 +13,13 @@
         <div>
             <h4 class="font-display font-600 text-cream mb-3">দ্রুত লিংক</h4>
             <ul class="space-y-2 text-sm">
-                <li><a href="#teams" class="hover:text-gold">দলসমূহ</a></li>
-                <li><a href="#players" onclick="go('players');return false;" class="hover:text-gold">খেলোয়াড়
+                <li><a href="{{ route('home') }}#teams" class="hover:text-gold">দলসমূহ</a></li>
+                <li><a href="{{ route('player.performance') }}" class="hover:text-gold">খেলোয়াড়
                         তালিকা</a></li>
-                <li><a href="#points" class="hover:text-gold">পয়েন্ট টেবিল</a></li>
-                <li><a href="#fixtures" class="hover:text-gold">ফিক্সচার</a></li>
-                <li><a href="#committee" class="hover:text-gold">একতা যব সংঘ পরিষদ</a></li>
-                <li><a href="#committee" class="hover:text-gold">MPL পরিচালনা
+                <li><a href="{{ route('home') }}#points" class="hover:text-gold">পয়েন্ট টেবিল</a></li>
+                <li><a href="{{ route('tournament.fixture') }}" class="hover:text-gold">ফিক্সচার</a></li>
+                <li><a href="{{ route('commitee') }}" class="hover:text-gold">একতা যব সংঘ পরিষদ</a></li>
+                <li><a href="{{ route('commitee.mpl') }}" class="hover:text-gold">MPL পরিচালনা
                         পষর্দ</a></li>
             </ul>
         </div>

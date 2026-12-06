@@ -11,9 +11,9 @@
         <div class="text-center mt-6">
             {{-- <p class="text-ink/50 text-sm mb-4">সম্পূর্ণ তালিকায় ১৪০ জনের বেশি খেলোয়াড় রয়েছে — উপরে শীর্ষ
                 পারফর্মারদের একাংশ দেখানো হলো।</p> --}}
-            <button onclick="go('players')"
-                class="px-6 py-2.5 rounded-full bg-pitch text-cream font-semibold hover:bg-pitchdark transition">সব
-                খেলোয়াড় দেখুন →</button>
+            <a href="{{ route('player.performance') }}"
+                class="inline-block px-6 py-2.5 rounded-full bg-pitch text-cream font-semibold hover:bg-pitchdark transition">সব
+                খেলোয়াড় দেখুন →</a>
         </div>
     </div>
 </section>

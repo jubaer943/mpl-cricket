@@ -1,3 +1,8 @@
+@props([
+    'playerTotal' => 0,
+    'teamTotal' => 0,
+    'matchTotal' => 0,
+])
 <section id="hero" class="relative bg-gradient-to-b from-pitchdark to-pitch overflow-hidden">
 
     <div class="absolute inset-0 flex items-center justify-center opacity-10 pointer-events-none">
@@ -34,17 +39,17 @@
         <!-- stat tiles -->
         <div class="rise rise-4 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-3xl mx-auto mt-14">
             <a href="#teams" class="bg-pitchdeep/60 border border-gold/25 rounded-2xl py-5">
-                <p class="font-display font-800 text-gold text-3xl">6</p>
+                <p class="font-display font-800 text-gold text-3xl">{{ $teamTotal }}</p>
                 <p class="text-cream/70 text-sm mt-1">অংশগ্রহণকারী দল</p>
             </a>
             <a href="{{ route('register.player') }}" class="bg-pitchdeep/60 border border-gold/25 rounded-2xl py-5">
-                <p class="font-display font-800 text-gold text-3xl">{{ $playerTotal }}+</p>
-                <p class="text-cream/70 text-sm mt-1">নিবন্ধিত খেলোয়াড়</p>
+                <p class="font-display font-800 text-gold text-3xl">{{ $playerTotal }}</p>
+                <p class="text-cream/70 text-sm mt-1">অনুমোদিত খেলোয়াড়</p>
             </a>
-            <div class="bg-pitchdeep/60 border border-gold/25 rounded-2xl py-5">
-                <p class="font-display font-800 text-gold text-3xl">0</p>
+            <a href="{{ route('tournament.fixture') }}" class="bg-pitchdeep/60 border border-gold/25 rounded-2xl py-5">
+                <p class="font-display font-800 text-gold text-3xl">{{ $matchTotal }}</p>
                 <p class="text-cream/70 text-sm mt-1">মোট ম্যাচ</p>
-            </div>
+            </a>
             <div class="bg-pitchdeep/60 border border-gold/25 rounded-2xl py-5">
                 <p class="font-display font-800 text-gold text-3xl">1</p>
                 <p class="text-cream/70 text-sm mt-1">ভেন্যু</p>

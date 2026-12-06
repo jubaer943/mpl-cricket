@@ -8,8 +8,6 @@ document.addEventListener('DOMContentLoaded', function () {
         ? window.playersData
         : [];
 
-  console.log(Array.isArray(playersData));
-
     // =========================================
     // Required Table Elements
     // =========================================
@@ -50,8 +48,41 @@ document.addEventListener('DOMContentLoaded', function () {
 
 
     // =========================================
-    // Role Name
+    // Normalize & Display Role / Batting Style
     // =========================================
+
+    function normalizeRole(role) {
+        const value = String(role || '').trim().toLowerCase();
+
+        const map = {
+            batsman: 'batsman',
+            bowler: 'bowler',
+            all_rounder: 'all_rounder',
+            'all-rounder': 'all_rounder',
+            'all rounder': 'all_rounder',
+            wicket_keeper: 'wicket_keeper',
+            wicketkeeper: 'wicket_keeper',
+            'wicketkeeper batsman': 'wicket_keeper',
+            'wicket-keeper': 'wicket_keeper',
+        };
+
+        return map[value] ?? value;
+    }
+
+    function normalizeBattingStyle(style) {
+        const value = String(style || '').trim().toLowerCase();
+
+        const map = {
+            right_hand: 'right_hand',
+            'right-hand bat': 'right_hand',
+            'right hand': 'right_hand',
+            left_hand: 'left_hand',
+            'left-hand bat': 'left_hand',
+            'left hand': 'left_hand',
+        };
+
+        return map[value] ?? value;
+    }
 
     function getRoleName(role) {
 
@@ -67,7 +98,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         };
 
-        return roles[role] ?? '-';
+        return roles[normalizeRole(role)] ?? '-';
     }
 
 
@@ -198,7 +229,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
                 // Player Role
                 const playerRole =
-                    String(player.player_role || '');
+                    normalizeRole(player.player_role);
 
 
                 // Search
@@ -215,7 +246,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 // Role
                 const matchesRole =
                     !selectedRole ||
-                    playerRole === selectedRole;
+                    playerRole === normalizeRole(selectedRole);
 
 
                 return (

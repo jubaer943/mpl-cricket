@@ -11,7 +11,7 @@
 
     <div id="tournamentGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         @forelse($tournaments as $tournament)
-        <div onclick="go('tournament', '{{ $tournament->slug ?? $tournament->id }}')"
+        <a href="{{ route('tournament.fixture', ['tournament' => $tournament->id]) }}"
             class="rounded-2xl border-2 border-gold bg-cream p-5 hover:-translate-y-1 transition-all duration-300 cursor-pointer shadow-sm hover:shadow-md flex flex-col justify-between">
 
             <div>
@@ -35,19 +35,18 @@
 
                 {{-- চ্যাম্পিয়ন তথ্য --}}
                 <p class="text-ink/70 text-sm">
-                    চ্যাম্পিয়ন: <span class="font-medium text-ink">{{ $tournament->champion_name ?? 'নির্ধারিত হয়নি'
-                        }}</span>
+                    চ্যাম্পিয়ন: <span class="font-medium text-ink">{{ $tournament->champion?->name ?? 'নির্ধারিত হয়নি' }}</span>
                 </p>
             </div>
 
             {{-- অ্যাকশন লিংক --}}
             <div class="pt-4 mt-2 border-t border-gold/20">
                 <p class="text-maroon text-xs font-semibold flex items-center justify-between">
-                    <a href="{{ route('tournament.fixture')}}">ফিক্সচার ও ফলাফল দেখুন</a>
+                    <span>ফিক্সচার ও ফলাফল দেখুন</span>
                     <span>→</span>
                 </p>
             </div>
-        </div>
+        </a>
         @empty
         <div class="col-span-full text-center py-10">
             <p class="text-ink/60">কোনো টুর্নামেন্ট পাওয়া যায়নি।</p>

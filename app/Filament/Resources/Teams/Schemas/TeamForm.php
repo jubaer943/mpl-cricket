@@ -66,6 +66,26 @@ class TeamForm
                             ->tel()
                             ->placeholder('01XXXXXXXXX')
                             ->maxLength(20),
+
+                        Grid::make(2)
+                            ->schema([
+                                TextInput::make('budget')
+                                    ->label('নিলাম বাজেট (Auction Purse)')
+                                    ->numeric()
+                                    ->minValue(0)
+                                    ->default(0)
+                                    ->prefix('৳')
+                                    ->helperText('০ রাখলে বাজেট সীমা ছাড়াই বিড করা যাবে।'),
+
+                                TextInput::make('max_players')
+                                    ->label('সর্বোচ্চ প্লেয়ার সংখ্যা (Squad Cap)')
+                                    ->numeric()
+                                    ->minValue(1)
+                                    ->maxValue(30)
+                                    ->default(15)
+                                    ->required(),
+                            ])
+                            ->columnSpanFull(),
                     ])
                     ->columnSpanFull(),
                 // =====================================================

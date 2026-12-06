@@ -2,10 +2,13 @@
 
 namespace App\Filament\Resources\Players\Schemas;
 
+use App\Models\Category;
 use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Textarea;
+use Filament\Schemas\Components\Utilities\Get;
+use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
 use Filament\Forms\Components\FileUpload;
 use Filament\Schemas\Components\Section;
@@ -191,6 +194,20 @@ class PlayerForm
                             ->relationship('category', 'name')
                             ->searchable()
                             ->preload()
+                            ->live()
+                            ->required(fn (Get $get): bool => $get('status') === 'approved')
+                            ->afterStateUpdated(function ($state, Set $set): void {
+                                if (! $state) {
+                                    return;
+                                }
+
+                                $category = Category::find($state);
+
+                                if ($category) {
+                                    $set('base_price', (float) $category->base_price);
+                                }
+                            })
+                            ->helperText('Approved প্লেয়ারদের নিলামে অংশগ্রহণের জন্য ক্যাটাগরি নির্বাচন করা আবশ্যক।')
                             ->placeholder('ক্যাটাগরি নির্বাচন করুন'),
 
                         TextInput::make('grade')
@@ -200,8 +217,10 @@ class PlayerForm
                         TextInput::make('base_price')
                             ->label('Base Price')
                             ->numeric()
+                            ->minValue(0)
                             ->default(0)
-                            ->prefix('৳'),
+                            ->prefix('৳')
+                            ->helperText('ক্যাটাগরি নির্বাচন করলে স্বয়ংক্রিয়ভাবে বেস প্রাইস সেট হবে।'),
 
                         Select::make('team_id')
                             ->label('Team')
@@ -213,6 +232,7 @@ class PlayerForm
                         TextInput::make('sold_price')
                             ->label('Sold Price')
                             ->numeric()
+                            ->minValue(0)
                             ->default(0)
                             ->prefix('৳'),
 
@@ -235,6 +255,7 @@ class PlayerForm
                                 'rejected' => 'Rejected',
                             ])
                             ->default('pending')
+                            ->live()
                             ->required(),
                     ])
                     ->columns(2),

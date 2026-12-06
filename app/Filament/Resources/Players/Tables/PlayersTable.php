@@ -11,6 +11,8 @@ use Filament\Actions\EditAction;
 use Filament\Actions\ViewAction;
 use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Filters\Filter;
+use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 
 class PlayersTable
@@ -36,10 +38,14 @@ class PlayersTable
                 TextColumn::make('player_role')
                     ->label('Role')
                     ->badge()
+                    ->formatStateUsing(fn ($state, $record) => $record->formattedRole())
                     ->searchable(),
 
                 TextColumn::make('category.name')
                     ->label('Category')
+                    ->placeholder('Unassigned')
+                    ->badge()
+                    ->color(fn ($state) => $state ? 'info' : 'danger')
                     ->sortable()
                     ->searchable(),
 
@@ -96,7 +102,31 @@ class PlayersTable
                 TextColumn::make('created_at')->dateTime()->sortable()->toggleable(isToggledHiddenByDefault: true),
             ])
             ->filters([
-                //
+                SelectFilter::make('status')
+                    ->label('Registration Status')
+                    ->options([
+                        'pending' => 'Pending',
+                        'approved' => 'Approved',
+                        'rejected' => 'Rejected',
+                    ]),
+
+                SelectFilter::make('category_id')
+                    ->label('Category')
+                    ->relationship('category', 'name')
+                    ->preload(),
+
+                SelectFilter::make('auction_status')
+                    ->label('Auction Status')
+                    ->options([
+                        'available' => 'Available',
+                        'bidding' => 'Bidding',
+                        'sold' => 'Sold',
+                        'unsold' => 'Unsold',
+                    ]),
+
+                Filter::make('missing_auction_setup')
+                    ->label('Approved but Missing Category / Base Price')
+                    ->query(fn ($query) => $query->missingAuctionSetup()),
             ])
             ->recordActions([
                 // ১. Approve Action (এখানে ক্যাটাগরি সিলেক্ট করলে ক্যাটাগরির base_price সহ আপডেট হবে)
@@ -108,7 +138,14 @@ class PlayersTable
                     ->form([
                         Select::make('category_id')
                             ->label('Assign Category')
-                            ->options(Category::pluck('name', 'id'))
+                            ->options(
+                                Category::query()
+                                    ->orderBy('name')
+                                    ->get()
+                                    ->mapWithKeys(fn (Category $category) => [
+                                        $category->id => "{$category->name} (Base: ৳" . number_format((float) $category->base_price, 0) . ')',
+                                    ])
+                            )
                             ->default(fn($record) => $record->category_id)
                             ->required()
                             ->searchable(),

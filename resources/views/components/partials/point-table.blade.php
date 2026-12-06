@@ -1,10 +1,20 @@
-<div class="seam seam-maroon"></div>
+@props([
+    'standings' => collect(),
+    'tournament' => null,
+    'showDivider' => true,
+])
+
+@if ($showDivider)
+    <div class="seam seam-maroon"></div>
+@endif
 
 <!-- ============ POINTS TABLE ============ -->
 <section id="points" class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
     <div class="text-center mb-10">
         <p class="text-maroon font-semibold tracking-widest text-xs">স্ট্যান্ডিং</p>
-        <h2 class="font-display font-700 text-3xl sm:text-4xl mt-1">পয়েন্ট টেবিল</h2>
+        <h2 class="font-display font-700 text-3xl sm:text-4xl mt-1">
+            পয়েন্ট টেবিল{{ $tournament ? ' — ' . $tournament->name : '' }}
+        </h2>
     </div>
 
     <div class="overflow-x-auto rounded-2xl border border-ink/10 shadow-sm">
@@ -16,85 +26,51 @@
                     <th class="px-4 py-3 text-center font-display font-600">ম্যাচ</th>
                     <th class="px-4 py-3 text-center font-display font-600">জয়</th>
                     <th class="px-4 py-3 text-center font-display font-600">পরাজয়</th>
+                    <th class="px-4 py-3 text-center font-display font-600">টাই / ফ.ন.</th>
                     <th class="px-4 py-3 text-center font-display font-600">পয়েন্ট</th>
-                    <th class="px-4 py-3 text-center font-display font-600">নেট রান রেট</th>
+                    <th class="px-4 py-3 text-center font-display font-600">নেট রান রেট (NRR)</th>
                 </tr>
             </thead>
-            {{-- <tbody class="divide-y divide-ink/10">
-                <tr class="border-l-4 border-gold bg-goldlight/15">
-                    <td class="px-4 py-3 font-semibold">১</td>
-                    <td class="px-4 py-3 font-medium">মজমপুর টাইগার্স</td>
-                    <td class="px-4 py-3 text-center">৫</td>
-                    <td class="px-4 py-3 text-center">৪</td>
-                    <td class="px-4 py-3 text-center">১</td>
-                    <td class="px-4 py-3 text-center font-bold">৮</td>
-                    <td class="px-4 py-3 text-center">+১.২৪</td>
-                </tr>
-                <tr class="border-l-4 border-gold bg-goldlight/15">
-                    <td class="px-4 py-3 font-semibold">২</td>
-                    <td class="px-4 py-3 font-medium">কলেজপাড়া ইলেভেন</td>
-                    <td class="px-4 py-3 text-center">৫</td>
-                    <td class="px-4 py-3 text-center">৪</td>
-                    <td class="px-4 py-3 text-center">১</td>
-                    <td class="px-4 py-3 text-center font-bold">৮</td>
-                    <td class="px-4 py-3 text-center">+০.৯৮</td>
-                </tr>
-                <tr class="border-l-4 border-gold bg-goldlight/15">
-                    <td class="px-4 py-3 font-semibold">৩</td>
-                    <td class="px-4 py-3 font-medium">উত্তরপাড়া সুপার কিংস</td>
-                    <td class="px-4 py-3 text-center">৫</td>
-                    <td class="px-4 py-3 text-center">৩</td>
-                    <td class="px-4 py-3 text-center">২</td>
-                    <td class="px-4 py-3 text-center font-bold">৬</td>
-                    <td class="px-4 py-3 text-center">+০.৪৫</td>
-                </tr>
-                <tr class="border-l-4 border-gold bg-goldlight/15">
-                    <td class="px-4 py-3 font-semibold">৪</td>
-                    <td class="px-4 py-3 font-medium">বটতলা ব্লাস্টার্স</td>
-                    <td class="px-4 py-3 text-center">৫</td>
-                    <td class="px-4 py-3 text-center">৩</td>
-                    <td class="px-4 py-3 text-center">২</td>
-                    <td class="px-4 py-3 text-center font-bold">৬</td>
-                    <td class="px-4 py-3 text-center">+০.১২</td>
-                </tr>
-                <tr>
-                    <td class="px-4 py-3 font-semibold text-ink/60">৫</td>
-                    <td class="px-4 py-3">পূর্বপাড়া ওয়ারিয়র্স</td>
-                    <td class="px-4 py-3 text-center">৫</td>
-                    <td class="px-4 py-3 text-center">২</td>
-                    <td class="px-4 py-3 text-center">৩</td>
-                    <td class="px-4 py-3 text-center font-bold">৪</td>
-                    <td class="px-4 py-3 text-center">-০.২১</td>
-                </tr>
-                <tr>
-                    <td class="px-4 py-3 font-semibold text-ink/60">৬</td>
-                    <td class="px-4 py-3">স্টেশন বাজার ক্লাব</td>
-                    <td class="px-4 py-3 text-center">৫</td>
-                    <td class="px-4 py-3 text-center">২</td>
-                    <td class="px-4 py-3 text-center">৩</td>
-                    <td class="px-4 py-3 text-center font-bold">৪</td>
-                    <td class="px-4 py-3 text-center">-০.৩৮</td>
-                </tr>
-                <tr>
-                    <td class="px-4 py-3 font-semibold text-ink/60">৭</td>
-                    <td class="px-4 py-3">দক্ষিণপাড়া রয়্যালস</td>
-                    <td class="px-4 py-3 text-center">৫</td>
-                    <td class="px-4 py-3 text-center">১</td>
-                    <td class="px-4 py-3 text-center">৪</td>
-                    <td class="px-4 py-3 text-center font-bold">২</td>
-                    <td class="px-4 py-3 text-center">-০.৭৩</td>
-                </tr>
-                <tr>
-                    <td class="px-4 py-3 font-semibold text-ink/60">৮</td>
-                    <td class="px-4 py-3">নতুনহাট চ্যালেঞ্জার্স</td>
-                    <td class="px-4 py-3 text-center">৫</td>
-                    <td class="px-4 py-3 text-center">১</td>
-                    <td class="px-4 py-3 text-center">৪</td>
-                    <td class="px-4 py-3 text-center font-bold">২</td>
-                    <td class="px-4 py-3 text-center">-১.০৫</td>
-                </tr>
-            </tbody> --}}
+            <tbody class="divide-y divide-ink/10">
+                @forelse ($standings as $index => $row)
+                    @php
+                        $pos = $index + 1;
+                        $isTopFour = $pos <= 4;
+                        $nrrValue = (float) ($row->run_rate ?? 0);
+                        $nrrFormatted = ($nrrValue > 0 ? '+' : '') . number_format($nrrValue, 3);
+                        $tieNr = (int) ($row->tied ?? 0) + (int) ($row->no_result ?? 0);
+                    @endphp
+                    <tr class="{{ $isTopFour ? 'border-l-4 border-gold bg-goldlight/15' : '' }} hover:bg-goldlight/25 transition">
+                        <td class="px-4 py-3 font-semibold {{ $isTopFour ? 'text-ink' : 'text-ink/60' }}">
+                            {{ $pos }}
+                        </td>
+                        <td class="px-4 py-3 font-semibold text-ink whitespace-nowrap">
+                            <div class="flex items-center gap-2.5">
+                                @if ($row->team && $row->team->logo)
+                                    <img src="{{ asset('storage/' . $row->team->logo) }}" alt="{{ $row->team->name }}"
+                                        class="w-7 h-7 rounded-full object-cover border border-ink/15 shrink-0">
+                                @endif
+                                <span>{{ $row->team->name ?? 'Team #' . $row->team_id }}</span>
+                            </div>
+                        </td>
+                        <td class="px-4 py-3 text-center">{{ (int) ($row->matches_played ?? 0) }}</td>
+                        <td class="px-4 py-3 text-center text-emerald-700 font-semibold">{{ (int) ($row->won ?? 0) }}</td>
+                        <td class="px-4 py-3 text-center text-maroon">{{ (int) ($row->lost ?? 0) }}</td>
+                        <td class="px-4 py-3 text-center text-ink/70">{{ $tieNr }}</td>
+                        <td class="px-4 py-3 text-center font-bold text-pitch">{{ (int) ($row->points ?? 0) }}</td>
+                        <td class="px-4 py-3 text-center font-mono font-semibold {{ $nrrValue >= 0 ? 'text-emerald-700' : 'text-red-600' }}">
+                            {{ $nrrFormatted }}
+                        </td>
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="8" class="px-4 py-8 text-center text-ink/60">
+                            এই টুর্নামেন্টের পয়েন্ট টেবিলের তথ্য এখনো যুক্ত হয়নি।
+                        </td>
+                    </tr>
+                @endforelse
+            </tbody>
         </table>
     </div>
-    <p class="text-sm text-ink/50 mt-3">🟡 সোনালী চিহ্নিত দলগুলো সেমিফাইনালে উত্তীর্ণ</p>
+    <p class="text-sm text-ink/50 mt-3">🟡 সোনালী চিহ্নিত শীর্ষ ৪টি দল সেমিফাইনালে উত্তীর্ণ হওয়ার যোগ্যতা অর্জন করে।</p>
 </section>

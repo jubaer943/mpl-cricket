@@ -28,7 +28,7 @@ class TeamController extends Controller
 
         $logoPath = null;
         if ($request->hasFile('team_logo')) {
-            $logoPath = $request->file('team_logo')->store('team_logos', 'public');
+            $logoPath = $request->file('team_logo')->store('teams', 'public');
         }
 
         Team::create([

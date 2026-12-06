@@ -24,17 +24,31 @@ class Tournament extends Model
     public function teams(): BelongsToMany
     {
         return $this->belongsToMany(Team::class, 'tournament_team')
-            ->withPivot('group_name', 'points')
+            ->using(TournamentTeam::class)
+            ->withPivot([
+                'group_name',
+                'matches_played',
+                'won',
+                'lost',
+                'tied',
+                'no_result',
+                'points',
+                'run_rate',
+                'runs_for',
+                'balls_faced',
+                'runs_against',
+                'balls_bowled',
+            ])
             ->withTimestamps();
     }
 
     /**
      * এই টুর্নামেন্টের সব ফিক্সচার / ম্যাচ
      */
-    // public function fixtures(): HasMany
-    // {
-    //     return $this->hasMany(Fixture::class);
-    // }
+    public function fixtures(): HasMany
+    {
+        return $this->hasMany(Fixture::class);
+    }
 
     /**
      * চ্যাম্পিয়ন টিম রিলেশন
